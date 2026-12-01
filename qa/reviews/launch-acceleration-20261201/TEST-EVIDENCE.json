@@ -1,0 +1,89 @@
+{
+  "classification": "FOCUSED_VM_DOM_CONSUMER_INTEGRATION_NOT_AUTH_SQL_NATIVE",
+  "webBase": "66fe60c2b2966acf2de96072ed3afd9524cd2940",
+  "backendBase": "d70c11d483871b76936a22a794eaccf53c6e1e51",
+  "baseline": {
+    "command": "python3 web/qa/integral-held-v1/run-isolated.py -- node --conditions=baseline --test web/qa/launch-experience-20261201-v1/property-receipt.test.mjs",
+    "exitCode": 1,
+    "tests": 4,
+    "pass": 1,
+    "fail": 3
+  },
+  "candidate": {
+    "command": "python3 web/qa/integral-held-v1/run-isolated.py -- node --test web/qa/launch-experience-20261201-v1/property-receipt.test.mjs",
+    "exitCode": 0,
+    "tests": 4,
+    "pass": 4,
+    "fail": 0
+  },
+  "cases": [
+    {
+      "id": "W01",
+      "name": "strict_boolean_permissions_close_view",
+      "vectors": 6
+    },
+    {
+      "id": "W02",
+      "name": "duplicate_property_ids_close_view"
+    },
+    {
+      "id": "W03",
+      "name": "contradictory_row_role_closes_view"
+    },
+    {
+      "id": "W04",
+      "name": "valid_false_permission_receipt_and_same_18_assets"
+    }
+  ],
+  "scope": "DOM/storage/transport doubles around original generated consumer and exact backend receipt parser; not current authority evidence",
+  "sourceChecks": "Three directly affected pins only; historical102 not repeated",
+  "materializedAssets": 18,
+  "changedAssets": [
+    "manager/manager-auth.js"
+  ],
+  "isolatedNetwork": {
+    "parentNetns": "net:[4026532382]",
+    "childNetns": "net:[4026532311]",
+    "differentNamespace": true,
+    "ipv4Routes": "",
+    "ipv6Routes": "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n",
+    "externalConnectErrno": 101,
+    "loopbackOnly": false,
+    "inheritedCredentials": false,
+    "uidMap": "         0       1000          1\n"
+  },
+  "browserExecuted": false,
+  "sqlExecuted": false,
+  "nativeTestsExecuted": 0,
+  "managedAuthVerified": false,
+  "serviceCalls": 0,
+  "messagesSent": 0,
+  "commercialActivation": false,
+  "newSpendUSD": 0,
+  "files": [
+    {
+      "path": "web/qa/launch-experience-20261201-v1/README.md",
+      "sha256": "9d6b8c5c0006e6f334eda6c0580e5998b774b23bf20a68204fd30b976f48fe0b"
+    },
+    {
+      "path": "web/qa/launch-experience-20261201-v1/SOURCE-PINS.json",
+      "sha256": "4301cf8587109af2e34e81c09b22e1dad27155a805215bc6d94b8653caddea72"
+    },
+    {
+      "path": "web/qa/launch-experience-20261201-v1/compose.mjs",
+      "sha256": "e6499256eb23127c8fe48fdda38c072cf39100f3724e3d24a50162236b45e9fa"
+    },
+    {
+      "path": "web/qa/launch-experience-20261201-v1/property-receipt.test.mjs",
+      "sha256": "5d7b41491f4d1d6e1896ae8642c1086d2c2e88addec5da3251df3b9425bb56ee"
+    },
+    {
+      "path": "web/qa/reviews/launch-acceleration-20261201/evidence/property-receipt-baseline.log",
+      "sha256": "1ad48a991a33a16c4d622914e9c9718ccfb9c2693eac7e8bd8c0a19d48ac632f"
+    },
+    {
+      "path": "web/qa/reviews/launch-acceleration-20261201/evidence/property-receipt-candidate.log",
+      "sha256": "2b4318581020488dc2af5eced56f21c787197c6a4d91dd4fb29d66073afea58c"
+    }
+  ]
+}

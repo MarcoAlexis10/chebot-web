@@ -1,0 +1,25 @@
+{
+  "backend": "d70c11d483871b76936a22a794eaccf53c6e1e51",
+  "web": "66fe60c2b2966acf2de96072ed3afd9524cd2940",
+  "scope": "Three directly affected source inputs only; historical102 source checks not repeated",
+  "sources": [
+    {
+      "root": "backend",
+      "path": "concierge-manager-property-receipt.js",
+      "gitBlob": "a81f62552a045ea7ab386a33062661c251e45509",
+      "sha256": "44c8637322ff4eae16c4d251d08f62390a9365b8314be2acb67f19b4ade8fa97"
+    },
+    {
+      "root": "web",
+      "path": "qa/pilot-integration-20261112-v1/materialize.mjs",
+      "gitBlob": "a7fb0b30b3fc4d81ef649655f2ad29a8fd5a489d",
+      "sha256": "35eff4cea447c370c34f33a9bfaa6a150ef6e87ee0a3076fa33fc61c0ee462d4"
+    },
+    {
+      "root": "web",
+      "path": "qa/pilot-integration-20261112-v1/compose.cjs",
+      "gitBlob": "b32670e58405a766bd20308d3bcd1772336440b8",
+      "sha256": "ded3291845282e90c284e6ed39892d502ea50574630df8957385b904d5a74d86"
+    }
+  ]
+}

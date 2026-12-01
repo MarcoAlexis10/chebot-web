@@ -1,0 +1,69 @@
+QA_KERNEL_ISOLATION {"parentNetns": "net:[4026532523]", "childNetns": "net:[4026532452]", "differentNamespace": true, "ipv4Routes": "", "ipv6Routes": "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n", "externalConnectErrno": 101, "loopbackOnly": false, "inheritedCredentials": false, "uidMap": "         0       1000          1\n"}
+✖ six permission fields reject string booleans before rendering and close all cached views (7.696554ms)
+✖ duplicate property receipt IDs close the panel instead of rendering duplicate properties (1.581728ms)
+✖ contradictory member role in a property row closes the view despite matching session context (2.567608ms)
+✔ well formed co-manager receipt with false permissions preserves the existing read-only view and 18-asset graph (22.996413ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.863342
+
+✖ failing tests:
+
+test at web/qa/launch-experience-20261201-v1/property-receipt.test.mjs:29:1
+✖ six permission fields reject string booleans before rendering and close all cached views (7.696554ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(h.classes.has('manager-auth-pending'))
+  
+      at closed (file:///workspace/scratch/eb963c440735/web/qa/launch-experience-20261201-v1/property-receipt.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///workspace/scratch/eb963c440735/web/qa/launch-experience-20261201-v1/property-receipt.test.mjs:31:53)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at web/qa/launch-experience-20261201-v1/property-receipt.test.mjs:34:1
+✖ duplicate property receipt IDs close the panel instead of rendering duplicate properties (1.581728ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(h.classes.has('manager-auth-pending'))
+  
+      at closed (file:///workspace/scratch/eb963c440735/web/qa/launch-experience-20261201-v1/property-receipt.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///workspace/scratch/eb963c440735/web/qa/launch-experience-20261201-v1/property-receipt.test.mjs:35:91)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at web/qa/launch-experience-20261201-v1/property-receipt.test.mjs:37:1
+✖ contradictory member role in a property row closes the view despite matching session context (2.567608ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(h.classes.has('manager-auth-pending'))
+  
+      at closed (file:///workspace/scratch/eb963c440735/web/qa/launch-experience-20261201-v1/property-receipt.test.mjs:21:9)
+      at TestContext.<anonymous> (file:///workspace/scratch/eb963c440735/web/qa/launch-experience-20261201-v1/property-receipt.test.mjs:38:58)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
