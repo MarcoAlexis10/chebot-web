@@ -47,6 +47,25 @@ prepare.py, sus cuatro comprobaciones, los 102 pins o las ocho pruebas de produc
 anteriores. La revisión local materializó 18 assets; no hubo inspección de
 navegador, móvil, contraste, zoom, foco efectivo o lector de pantalla.
 
+## Integración cruzada de transporte y DTO
+
+Se agregaron **dos casos distintos** en backend-wire.test.mjs, con ambos PASS.
+El `createManagerReadPort` backend real consulta un fixture HTTP exclusivamente
+loopback por el transporte local acotado; su payload cruza JSON hacia el mismo
+consumidor web generado en VM/DOM. No se fabrica una entrada Request autenticada.
+
+El primer caso corrobora cuenta/member/rol en los tres DTO, una propiedad y dos
+estadías consecutivas con IDs diferentes; el query backend conserva filtros
+account_id y property_id. El segundo envía un boolean string al puerto de datos:
+backend lo rechaza sin emitir DTO de propiedades/estadías ni consultar la tabla
+de estadías, y la web muestra error sin representar la propiedad.
+
+Son pruebas de transporte/proyección/consumo entre código real, con upstream y
+sesión sintéticos. El release hold del verificador original no se omite; no hay
+evidencia de identidad, permiso vigente, COMMIT, Auth administrado o E2E. Se
+ejecutaron separadamente, sin repetir los cuatro casos de recibo ya aprobados.
+El aislamiento permite únicamente loopback; egress continúa denegado.
+
 ## Pendientes
 
 Auth administrado y autoridad actual; D1/D2/custodia; transporte real de los DTO;

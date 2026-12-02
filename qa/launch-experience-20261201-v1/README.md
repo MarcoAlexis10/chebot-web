@@ -41,3 +41,15 @@ Los cuatro casos nuevos usan el DOM harness previo y DTO sintéticos; baseline
 tres FAIL/uno PASS, sucesor cuatro PASS. Son pruebas específicas del nuevo
 consumidor, no las ocho pruebas previas ni Auth/SQL/Native17. La matriz de casos
 y logs está en `qa/reviews/launch-acceleration-20261201/TEST-EVIDENCE.json`.
+
+Integración cruzada adicional (dos casos nuevos, sin repetir los cuatro):
+
+```text
+python3 web/qa/integral-held-v1/run-isolated.py --loopback -- node --test web/qa/launch-experience-20261201-v1/backend-wire.test.mjs
+```
+
+Conecta el read-port backend real a un servidor HTTP exclusivamente loopback y
+lleva sus DTO al consumidor web real en VM/DOM. Conserva dos estadías consecutivas
+y cuenta/member/rol; un permiso string es rechazado en backend antes de DTO o
+consulta de estadías. Este vínculo acredita transporte/proyección/consumo, no
+la entrada Request autenticada: el hold original de Auth continúa sin saltarse.

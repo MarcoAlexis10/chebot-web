@@ -63,11 +63,15 @@
   "files": [
     {
       "path": "web/qa/launch-experience-20261201-v1/README.md",
-      "sha256": "9d6b8c5c0006e6f334eda6c0580e5998b774b23bf20a68204fd30b976f48fe0b"
+      "sha256": "224a27e404a04878c2e308b6e18c10a91bfbdd4da755f7a3e478c74159c28ef9"
     },
     {
       "path": "web/qa/launch-experience-20261201-v1/SOURCE-PINS.json",
       "sha256": "4301cf8587109af2e34e81c09b22e1dad27155a805215bc6d94b8653caddea72"
+    },
+    {
+      "path": "web/qa/launch-experience-20261201-v1/backend-wire.test.mjs",
+      "sha256": "d343b0efbd3b8954edea3db19fa070b6a17f6cf2efeeecc3e39127765da78286"
     },
     {
       "path": "web/qa/launch-experience-20261201-v1/compose.mjs",
@@ -78,12 +82,62 @@
       "sha256": "5d7b41491f4d1d6e1896ae8642c1086d2c2e88addec5da3251df3b9425bb56ee"
     },
     {
+      "path": "web/qa/reviews/launch-acceleration-20261201/evidence/backend-wire.log",
+      "sha256": "ab50d1eede4bf4c991b7cbe97ca14cba111c99fea877469a4c0ded4ac2274f18"
+    },
+    {
       "path": "web/qa/reviews/launch-acceleration-20261201/evidence/property-receipt-baseline.log",
       "sha256": "1ad48a991a33a16c4d622914e9c9718ccfb9c2693eac7e8bd8c0a19d48ac632f"
     },
     {
       "path": "web/qa/reviews/launch-acceleration-20261201/evidence/property-receipt-candidate.log",
       "sha256": "2b4318581020488dc2af5eced56f21c787197c6a4d91dd4fb29d66073afea58c"
+    },
+    {
+      "path": "backend/qa/launch-manager-20261201-v1/local-transport.mjs",
+      "sha256": "355b67ac7c69219f9ab3ee40abb3a71df3c6409abe5c2357a91d798ca7d281a4"
+    },
+    {
+      "path": "backend/qa/launch-manager-20261201-v1/read-port.mjs",
+      "sha256": "35448ade3fe9485882bf92ec756acb1d55bfcc9c564568486ea7e334db0ff440"
+    },
+    {
+      "path": "backend/qa/launch-manager-20261201-v1/request-adapter.mjs",
+      "sha256": "b559aa467fef9edaa025b18f851446da7486cf409dec4e88008608132542be47"
     }
-  ]
+  ],
+  "crossRepositoryDTOIntegration": {
+    "classification": "REAL_BACKEND_READ_PORT_HTTP_TO_REAL_GENERATED_WEB_CONSUMER_WITH_SYNTHETIC_UPSTREAM_NOT_AUTHENTICATED_ENDPOINT",
+    "command": "python3 web/qa/integral-held-v1/run-isolated.py --loopback -- node --test web/qa/launch-experience-20261201-v1/backend-wire.test.mjs",
+    "exitCode": 0,
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "cases": [
+      {
+        "id": "W05",
+        "name": "backend_HTTP_payload_to_web_with_consecutive_stays_and_context"
+      },
+      {
+        "id": "W06",
+        "name": "backend_refuses_string_permissions_before_DTO_or_stay_lookup"
+      }
+    ],
+    "isolatedNetwork": {
+      "parentNetns": "net:[4026532382]",
+      "childNetns": "net:[4026532312]",
+      "differentNamespace": true,
+      "ipv4Routes": "",
+      "ipv6Routes": "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n",
+      "externalConnectErrno": 101,
+      "loopbackOnly": true,
+      "inheritedCredentials": false,
+      "uidMap": "         0       1000          1\n"
+    },
+    "authenticationAccredited": false,
+    "protectedAuthorityAccredited": false,
+    "externalServiceCalls": 0,
+    "physicalTransport": "HTTP127.0.0.1_only",
+    "requestAuthHoldBypassed": false
+  }
 }

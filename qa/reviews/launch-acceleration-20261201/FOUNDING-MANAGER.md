@@ -20,7 +20,7 @@ disponibilidad continua, resolución automática o resultados económicos.
 | Condición | Alcance |
 |---|---|
 | Participación inicial | Un manager fundador y una propiedad en CABA, con designación expresa |
-| Reconocimiento | Founding Manager; no implica descuento vitalicio, exclusividad o participación societaria |
+| Reconocimiento | Founding Manager, sujeto a designación expresa |
 | Prueba gratuita | 30 días desde la primera estadía real verificada, no desde el registro o borrador |
 | Cobro | Sin cobro ni conversión automática |
 | Continuación paga | Decisión manual y voluntaria, con precio y condiciones presentados antes de aceptar |
