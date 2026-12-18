@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {build,materialize} from './web/qa/launch-experience-20261201-v1/compose.mjs';
+import {patchP010} from './web/qa/launch-experience-20261201-v1/p0-10-ui.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+const baseline=build({p010:false});
+const expected={...baseline.generated};patchP010(expected);
+const actual=build();
+assert.deepEqual(actual.generated,expected,'actual default compositor must integrate the exact overlay');
+assert.equal(Object.keys(actual.generated).length,18);
+assert.equal(actual.legalPublication.approved,false);
+const changed=Object.keys(expected).filter(k=>expected[k]!==baseline.generated[k]);
+const out=path.resolve('visual-review');
+const manifest=materialize(out);
+assert.equal(manifest.files.length,18);
+assert.equal(manifest.formsInert,true);
+assert.equal(manifest.servicesStarted,0);
+assert.equal(manifest.actualAuthVerified,false);
+assert.equal(manifest.browserExecuted,false);
+assert.equal(manifest.betaDecision,'NO-GO');
+for(const row of manifest.files){
+ const buf=fs.readFileSync(path.join(out,row.path));
+ assert.equal(createHash('sha256').update(buf).digest('hex'),row.sha256);
+ if(row.path.endsWith('.html')){
+  const html=buf.toString('utf8');
+  const policies=[...html.matchAll(/<meta http-equiv="Content-Security-Policy"[^>]*>/g)];
+  assert.equal(policies.length,1,row.path);
+  assert.match(policies[0][0],/connect-src 'none'/,row.path);
+  assert.doesNotMatch(html,/(?:href|src)="\/manager\//,row.path);
+  assert.doesNotMatch(html,/(?:href|src)="(?:https?:)?\/\//,row.path);
+  for(const match of html.matchAll(/<form\b[^>]*>/g))assert.match(match[0],/\binert\b/,row.path);
+ }
+}
+console.log(JSON.stringify({classification:'P010_DEFAULT_COMPOSITION_AND_INERT_READBACK_MATCH',assets:18,changedAssets:changed,allOutputHashesMatch:true,legalHold:true,formsInert:true,connectNone:true,servicesStarted:0,authVerified:false,browserExecuted:false,sqlExecuted:false,betaDecision:'NO-GO'}));

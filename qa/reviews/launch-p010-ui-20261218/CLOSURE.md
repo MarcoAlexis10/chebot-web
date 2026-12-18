@@ -1,0 +1,13 @@
+# P0-10 · Dot exact overlay integrated in QA, browser held
+
+Date 2026-12-18. Base web 21f1d9cda4fb4994b74bcb547ec832f1faf43368. Owner separately authorized incorporation in a new QA branch, focused local tests and inert visual candidate.
+
+**PASS for exact patch integration, 12/12 focused synthetic VM/DOM/transport tests and default compositor/materialization/readback. P0-10 remains open pending actual browser acceptance, and integrated Beta remains NO-GO.**
+
+The independent Dot proposal SHA-256 31a383cd2b0ca52eb1183f40e1237411cf6d427dba9dc98b5d5be0ed6f33aa3c matched the retained patch. git apply --check passed before applying byte-for-byte. Only compose.mjs, p0-10-ui.mjs, p0-10-ui.test.mjs in qa/launch-experience-20261201-v1 are changed/added by that patch; supplemental QA documentation is separate. No source conflicts or adaptations. 49 exact GitHub blobs and the exact pinned isolation launcher were verified in a fresh private copy. The previous composer and pinned backend receipts/time source were retained, not reimplemented. No historical suites repeated.
+
+Original QA isolation launcher observed new network namespace, no external route, ENETUNREACH (101), no inherited credentials and loopback disabled for each run. Node 24.24.0. Tests approved focus simulated, 401/403 current view closure, 429/503/red/JSON read errors, late failure and UNKNOWN no-duplicate dispatch. Actual default build equals the independently applied overlay on its baseline: 18 assets, 14 modified relative to baseline, CSP unchanged, all forms inert, legal approval held, no external links or external connection permitted by CSP. Materialized output read back exactly against its manifest. Initial launcher invocation did not start a test (missing staged file); recovered exact pinned launcher before executing successfully. An existing vendored module emitted a Node warning without failure. No package change.
+
+The browser wrapper resolves to a missing Chromium binary; no browser installed/launched and no fallback or force-open. A1–A6/M1–M2 still require actual keyboard/focus/layout checks. Dynamic connected browser cases, current server authority/revocation and durable operations not evidenced.
+
+Private inert review archive: cheveni-p010-revision-visual-20261218.zip, SHA-256 181c5c3f8462ca986f82e3e99026479aeb045697a308a5a07894f25ff4658309 (70748 bytes, 20 regular entries including 18 assets, manifest, instructions). The archive is for file-local review only, not an application, deployment, or positive Auth. Output assets remain out of the source branch. No real data/services/SQL/Native17/R6/main/deployment touched.

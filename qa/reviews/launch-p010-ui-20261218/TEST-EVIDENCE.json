@@ -1,0 +1,383 @@
+{
+  "actualAuthVerified": false,
+  "actualDefaultCompositionMatchesOverlay": true,
+  "backendReceiptRef": "d70c11d483871b76936a22a794eaccf53c6e1e51",
+  "backendTimeSourceRef": "9beb837a621f9a8f06601043afa64b3bba317cb5",
+  "betaDecision": "NO-GO",
+  "browserExecuted": false,
+  "classification": "P010_OFFLINE_PATCH_INTEGRATED_BROWSER_NOT_RUN",
+  "dotPatchSha256": "31a383cd2b0ca52eb1183f40e1237411cf6d427dba9dc98b5d5be0ed6f33aa3c",
+  "notes": [
+    "Initial invocation failed before execution because launcher had not been copied; recovered exact pinned launcher and ran once. No historical suites repeated.",
+    "Node emitted MODULE_TYPELESS_PACKAGE_JSON on existing vendored ES module; no failure or package changes.",
+    "Chromium executable was absent behind installed shell wrapper; no browser execution.",
+    "Static output and simulated tests are not managed Auth, live readback or actual private response proof."
+  ],
+  "outputManifest": {
+    "actualAuthVerified": false,
+    "betaDecision": "NO-GO",
+    "browserExecuted": false,
+    "classification": "SAME_18_ASSET_REVIEW_WITH_PROPERTY_RECEIPT_GUARD",
+    "files": [
+      {
+        "path": "manager/manager.css",
+        "sha256": "5aca8ac21976102674a513c7922749a1bba4565c71cc21af19176332e8a25abb"
+      },
+      {
+        "path": "manager/index.html",
+        "sha256": "5ab92183aa9c5c3a13ba92d975d3112752b77fb088d07a49248ab7a447007d56"
+      },
+      {
+        "path": "manager/manager-auth.css",
+        "sha256": "7543deb69c23816d65afc7c429fa0c70c32429a444530d7cd1fb9af211f22a44"
+      },
+      {
+        "path": "manager/manager-auth.js",
+        "sha256": "a94373fe49d37b10d0b72e2aecfd0cd5e6f43c385103958739d8709374bc6906"
+      },
+      {
+        "path": "manager/manager-knowledge.js",
+        "sha256": "ec9f4ac723636514a9348fb3e0dee24bd37e007d5dca867681bb6f4c11ad6f0a"
+      },
+      {
+        "path": "manager/manager-requests.js",
+        "sha256": "9a577d193df4bf4cd50a8c7ddba5127facde4100cb2689f591be1af42cc0021f"
+      },
+      {
+        "path": "manager/manager-incidents.js",
+        "sha256": "b9f4db53334535ba68c1eafa66f48897d558d9a852a78a2845169c91dd6e060a"
+      },
+      {
+        "path": "manager/manager-invite.css",
+        "sha256": "083edf3fe12572f2ec802e3a99d0333b524473bd20d21a569bd3138cae8fd84a"
+      },
+      {
+        "path": "manager/manager-invite.js",
+        "sha256": "376cad201c054f895e7da9aa24169c70bde4638b718e2dd099c3a4b7de993616"
+      },
+      {
+        "path": "manager/reset-password/index.html",
+        "sha256": "e4c3355c629a9c59218ca9aec6af6b2f20fdf6d49543fee2c4a8263b4e294321"
+      },
+      {
+        "path": "manager/activar/index.html",
+        "sha256": "7a602cc8e2b72f7b3888f6be6b27b9ad894e1793a464831f51f636c2653d9b1a"
+      },
+      {
+        "path": "manager/altas/index.html",
+        "sha256": "1423ab435537c470e99c64be3ecefb67472dc568b58046161b89cbb412c24a7a"
+      },
+      {
+        "path": "manager/propiedad/index.html",
+        "sha256": "353afabf5b917380d992f053f8f9b303573fb3313946fddb0727602e583ec9cf"
+      },
+      {
+        "path": "manager/planificar-estadia/index.html",
+        "sha256": "97a153928706fe4061fb82488b2d0ad8d3e67a533fdbcf77d3a05bba7f400cba"
+      },
+      {
+        "path": "manager/prearrival/index.html",
+        "sha256": "1741b8b0ab30c21c38b2b5a0812b6774bc2d91c25a667a0b09d9f391629cf1a7"
+      },
+      {
+        "path": "manager/qa-planning.js",
+        "sha256": "4f33a8cea3d5d1b8727b56c4c6ef82eac7e50e339aa9f5bf585fbf1e3b512d63"
+      },
+      {
+        "path": "manager/qa-planning.css",
+        "sha256": "52ca35592a9c0c3aef2655d4452ce2f128884f5b3903c9b92b8a846b8576387a"
+      },
+      {
+        "path": "manager/recorrido/index.html",
+        "sha256": "eb9f701a9bcb8e6c291f34934780c13ccd67ce373e84459d767c00d6aaa5ad3d"
+      }
+    ],
+    "formsInert": true,
+    "servicesStarted": 0,
+    "sqlExecuted": false
+  },
+  "outputReadback": {
+    "allOutputHashesMatch": true,
+    "assets": 18,
+    "authVerified": false,
+    "betaDecision": "NO-GO",
+    "browserExecuted": false,
+    "changedAssets": [
+      "manager/manager.css",
+      "manager/index.html",
+      "manager/manager-auth.js",
+      "manager/manager-knowledge.js",
+      "manager/manager-requests.js",
+      "manager/manager-incidents.js",
+      "manager/manager-invite.js",
+      "manager/reset-password/index.html",
+      "manager/activar/index.html",
+      "manager/altas/index.html",
+      "manager/propiedad/index.html",
+      "manager/planificar-estadia/index.html",
+      "manager/prearrival/index.html",
+      "manager/recorrido/index.html"
+    ],
+    "classification": "P010_DEFAULT_COMPOSITION_AND_INERT_READBACK_MATCH",
+    "connectNone": true,
+    "formsInert": true,
+    "legalHold": true,
+    "servicesStarted": 0,
+    "sqlExecuted": false
+  },
+  "patchAppliedOnlyPaths": {
+    "web/qa/launch-experience-20261201-v1/compose.mjs": "789e4f8765da67635ddc317abf3f3950fcc09d04b92d6d4f94ed8d1d99eaf80c",
+    "web/qa/launch-experience-20261201-v1/p0-10-ui.mjs": "2f5d1e065698b29fa9051defe0c678a20745494ba2e3eaab6db6bc8445770c2f",
+    "web/qa/launch-experience-20261201-v1/p0-10-ui.test.mjs": "a7637487cda580ce728d630fc5774caff23506e801a68c6babeddee3eda65da3"
+  },
+  "pureVmDomTransportTestsPassed": 12,
+  "reviewArchive": {
+    "bytes": 70748,
+    "filename": "cheveni-p010-revision-visual-20261218.zip",
+    "files": 20,
+    "sha256": "181c5c3f8462ca986f82e3e99026479aeb045697a308a5a07894f25ff4658309"
+  },
+  "runs": {
+    "materialization": {
+      "exitStatus": 0,
+      "isolation": {
+        "childNetns": "net:[4026532318]",
+        "differentNamespace": true,
+        "externalConnectErrno": 101,
+        "inheritedCredentials": false,
+        "ipv4Routes": "",
+        "ipv6Routes": "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n",
+        "loopbackOnly": false,
+        "parentNetns": "net:[4026532388]",
+        "uidMap": "         0       1000          1\n"
+      },
+      "stderrSha256": "1c29e1035724104f96293a42640c366a518bf98d13e949bcead3213d5ddb36cb",
+      "stdoutAfterIsolation": "{\"classification\":\"P010_DEFAULT_COMPOSITION_AND_INERT_READBACK_MATCH\",\"assets\":18,\"changedAssets\":[\"manager/manager.css\",\"manager/index.html\",\"manager/manager-auth.js\",\"manager/manager-knowledge.js\",\"manager/manager-requests.js\",\"manager/manager-incidents.js\",\"manager/manager-invite.js\",\"manager/reset-password/index.html\",\"manager/activar/index.html\",\"manager/altas/index.html\",\"manager/propiedad/index.html\",\"manager/planificar-estadia/index.html\",\"manager/prearrival/index.html\",\"manager/recorrido/index.html\"],\"allOutputHashesMatch\":true,\"legalHold\":true,\"formsInert\":true,\"connectNone\":true,\"servicesStarted\":0,\"authVerified\":false,\"browserExecuted\":false,\"sqlExecuted\":false,\"betaDecision\":\"NO-GO\"}\n",
+      "stdoutSha256": "7800fd6c28dc9dacc9e68365361be94af6e1fafe2ec6cd744b61b91c169a35c1"
+    },
+    "namespace": {
+      "exitStatus": 0,
+      "isolation": {
+        "childNetns": "net:[4026532315]",
+        "differentNamespace": true,
+        "externalConnectErrno": 101,
+        "inheritedCredentials": false,
+        "ipv4Routes": "",
+        "ipv6Routes": "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n",
+        "loopbackOnly": false,
+        "parentNetns": "net:[4026532388]",
+        "uidMap": "         0       1000          1\n"
+      },
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutAfterIsolation": "(node:15) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/9faf4dbe11a2/cheveni-p010-qa-dPt8bmfd/web/qa/private-writer-composition-20261111-v1/vendor/qa/backend-candidates/concierge-independent-revocations.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /workspace/scratch/9faf4dbe11a2/cheveni-p010-qa-dPt8bmfd/web/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ same graph, same CSP and inert forms; valid JS and focus landmarks (4.296458ms)\n✔ active 401 closes local view, clears old rows, and moves focus (5.78463ms)\n✔ active 403 closes local view, clears old rows, and moves focus (1.350419ms)\n✔ explicit successful sign-in focuses the panel heading; idle startup does not focus email (3.443926ms)\n✔ read error 429 does not mutate or pretend loaded (1.341595ms)\n✔ read error 503 does not mutate or pretend loaded (1.087869ms)\n✔ read error red does not mutate or pretend loaded (1.069443ms)\n✔ read error json does not mutate or pretend loaded (0.951799ms)\n✔ knowledge headers UNKNOWN stays visible and blocks a second POST (2.162831ms)\n✔ knowledge body UNKNOWN stays visible and blocks a second POST (1.294025ms)\n✔ invitation UNKNOWN remains visible, fresh row reuses marker, old row cannot dispatch (1.960431ms)\n✔ late list failure cannot populate a closed view or its live region (1.879982ms)\nℹ tests 12\nℹ suites 0\nℹ pass 12\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 219.558306\n",
+      "stdoutSha256": "b64b137da293e49d840e3b83187238872605b59a9541660f4f60849a44ce5369"
+    }
+  },
+  "servicesStarted": 0,
+  "sqlExecuted": false,
+  "testsFailed": 0,
+  "verifiedSourceBlobs": [
+    {
+      "blob": "e6addc4602c28cf0d057a529927be563a2a9c8e4",
+      "path": "web/manager-auth-v1.js"
+    },
+    {
+      "blob": "7ca9a62658bce114967e2ae82b0217121bd27adc",
+      "path": "web/manager-build-config.cjs"
+    },
+    {
+      "blob": "de4e788b944f3c8d3f8ba115e4c54ace6ddecf70",
+      "path": "web/manager-incident-actions-v1.js"
+    },
+    {
+      "blob": "d42c1ce4e4a478b7a87030bc2b5a5bb194fc7b52",
+      "path": "web/manager-incidents-v1.js"
+    },
+    {
+      "blob": "95f0555ff474109c41eac0bee54de2e2215ea30f",
+      "path": "web/manager-invite-v1.js"
+    },
+    {
+      "blob": "32f09e5022282ff93b1d918bbad50096122314d6",
+      "path": "web/manager-knowledge-v1.js"
+    },
+    {
+      "blob": "4b1d61564f22a666f9d608bcb254c2523bcb2ca1",
+      "path": "web/manager-legal-publication-gate-v1.cjs"
+    },
+    {
+      "blob": "ca69e86420440c36179b80a80971c2793dedb03b",
+      "path": "web/manager-password-recovery-v1.js"
+    },
+    {
+      "blob": "902f02823b14f80ab6e5e52b2c808889d7718693",
+      "path": "web/manager-request-actions-v1.js"
+    },
+    {
+      "blob": "511c7e0c1f472c6a799a955cccbfc598b73b00c1",
+      "path": "web/manager-requests-v1.js"
+    },
+    {
+      "blob": "6a2b4cdfc0a4b27a6987e913a596ea14b19dfe88",
+      "path": "web/manager-signup-admin-v1.js"
+    },
+    {
+      "blob": "b95b344f8f02950ca74a4b92d82bc12953880a0f",
+      "path": "web/manager-signup-v1.js"
+    },
+    {
+      "blob": "f5d5e39f5a797a00a3efa30ba3450819eb2c720f",
+      "path": "web/manager-v1.js"
+    },
+    {
+      "blob": "e74b3d165ddb0642c4041384c2824ea45dddd5c3",
+      "path": "web/qa/domain-security-successor-20261111-v1/incident-successor.mjs"
+    },
+    {
+      "blob": "5066cf0b50ca93f69575d782aa7999af65d49a65",
+      "path": "web/qa/first-property-20261112-v1/materialize.mjs"
+    },
+    {
+      "blob": "b8640f9a1ec5bd04b886d41636ac87d9af0f275c",
+      "path": "web/qa/founder-journey-20261112-v1/compose.cjs"
+    },
+    {
+      "blob": "1d031679fa3d753e1861bd48e1d4846ee9efb527",
+      "path": "web/qa/founder-journey-20261112-v1/dom-harness.cjs"
+    },
+    {
+      "blob": "dfaf927cd69ba54ccb85606b8922ae5ec43bc024",
+      "path": "web/qa/functional-contracts-20261112-v1/effect-plan.mjs"
+    },
+    {
+      "blob": "7b81954bdcc6aa1ea24399d3f75cad4e556272f5",
+      "path": "web/qa/functional-contracts-20261112-v1/evidence-binding.mjs"
+    },
+    {
+      "blob": "3ffe87a60a148246f8941a5ca35659b4bb0a1f02",
+      "path": "web/qa/functional-contracts-20261112-v1/materialize.mjs"
+    },
+    {
+      "blob": "e61c8973270d97283120e20a23a3d3fcec6f0d8f",
+      "path": "web/qa/functional-night-20261112-v1/compose.cjs"
+    },
+    {
+      "blob": "aff18ccd25e94eed6065cb5d04aaeba3e8835a9d",
+      "path": "web/qa/functional-night-20261112-v1/core.mjs"
+    },
+    {
+      "blob": "e6331a129e6aabb29cd41f6ec81460c3b1bd150f",
+      "path": "web/qa/functional-night-20261112-v1/materialize.mjs"
+    },
+    {
+      "blob": "9f3cb9a4f963bed1ba49b67075e492d0855b998a",
+      "path": "web/qa/functional-night-20261112-v1/property-lifecycle.mjs"
+    },
+    {
+      "blob": "a9d9c183540946898c44e3d917a0b211b217747d",
+      "path": "web/qa/functional-night-20261112-v1/stay-lifecycle.mjs"
+    },
+    {
+      "blob": "9fdb622729fb18cad3c49410e927dbb62919bfff",
+      "path": "web/qa/incident-authority-closure-20261111-v1/current-resolution.mjs"
+    },
+    {
+      "blob": "d4f647dd44978e47216804b34cab3901a9782cc6",
+      "path": "web/qa/incident-native17-review-20261111-v1/revision-cut.mjs"
+    },
+    {
+      "blob": "39987c1c423c95e3476af156af70d781b80f92fd",
+      "path": "web/qa/incident-native17-review-20261111-v1/revision-policy.json"
+    },
+    {
+      "blob": "28511d39e60095208d5f693f521e9461825ebe4f",
+      "path": "web/qa/private-writer-composition-20261111-v1/vendor/backend/concierge-manager-legal-admission-guard.js"
+    },
+    {
+      "blob": "5d86d993ddf210f395b669c10e0d3ee4277a2570",
+      "path": "web/qa/private-writer-composition-20261111-v1/vendor/qa/backend-candidates/concierge-independent-revocations.js"
+    },
+    {
+      "blob": "1f3eb182d65825dd863b1ba18421694d5f76f115",
+      "path": "web/qa/private-writer-composition-20261111-v1/vendor/qa/backend-candidates/concierge-prelegal-sensitive-hold-qa.js"
+    },
+    {
+      "blob": "ff610557dd05459685c134c7d05ce2a91322013d",
+      "path": "web/qa/private-writer-composition-20261111-v1/vendor/qa/concierge-stay-command-review-v1/stay-command.mjs"
+    },
+    {
+      "blob": "550f1fb4cab5b8279e234febe0924de8ae528672",
+      "path": "web/qa/private-writer-composition-20261111-v1/vendor/qa/contract-v1/codec.mjs"
+    },
+    {
+      "blob": "af8b9ca4b127c276fc079a53e237b8e49412a5b7",
+      "path": "web/qa/private-writer-composition-20261111-v1/vendor/qa/contract-v1/schema.json"
+    },
+    {
+      "blob": "b556def28466df29f60fb11b56d188df34712216",
+      "path": "web/qa/private-writer-composition-20261111-v1/vendor/qa/journal-contract-v2/receipts.mjs"
+    },
+    {
+      "blob": "1064cd93098899208b279c2b1136cfa9a20ca8d9",
+      "path": "web/qa/private-writer-composition-20261111-v1/vendor/qa/writer-gateway-v2/gateway.mjs"
+    },
+    {
+      "blob": "dd10880d2b13bc9e803d9b41ee1f438814e5e27c",
+      "path": "web/qa/private-writer-composition-20261111-v1/vendor/qa/writer-gateway-v2/sdk-identity.mjs"
+    },
+    {
+      "blob": "12bfff0f34853cc2dacfbf7f5b7f27601b4a34ac",
+      "path": "web/qa/property-bootstrap-20261112-v1/materialize.mjs"
+    },
+    {
+      "blob": "e4f3fbd9efe23e2b86de2a6d46e15b79899c0a41",
+      "path": "web/qa/property-stay-prearrival-20261112-v1/contracts.mjs"
+    },
+    {
+      "blob": "26b458cde3f8a4909bb0735f5fb8a16859bfcf8c",
+      "path": "web/qa/property-stay-prearrival-20261112-v1/materialize.cjs"
+    },
+    {
+      "blob": "4a1a834ae582049a069e1224d96c42328339e744",
+      "path": "web/qa/property-stay-prearrival-20261112-v1/time-review.cjs"
+    },
+    {
+      "blob": "a59d2796d4f9e9d037c900556921f9865b3ac92f",
+      "path": "web/qa/launch-experience-20261201-v1/compose.mjs"
+    },
+    {
+      "blob": "f9b24f474b2e74e24925f9155e3a8552ad2778e5",
+      "path": "web/qa/launch-experience-20261201-v1/SOURCE-PINS.json"
+    },
+    {
+      "blob": "a7fb0b30b3fc4d81ef649655f2ad29a8fd5a489d",
+      "path": "web/qa/pilot-integration-20261112-v1/materialize.mjs"
+    },
+    {
+      "blob": "b32670e58405a766bd20308d3bcd1772336440b8",
+      "path": "web/qa/pilot-integration-20261112-v1/compose.cjs"
+    },
+    {
+      "blob": "c3a9c661d46e059ea54c21050b26ea5705dbdd60",
+      "path": "web/qa/property-stay-prearrival-20261112-v1/planning-ui.js"
+    },
+    {
+      "blob": "2fcc14494f8130625cc9acc514568d7d719e1282",
+      "path": "web/package.json"
+    },
+    {
+      "blob": "1745cfd6d9dd374a5681aa584329fc63cedb9284",
+      "path": "backend/index.js"
+    },
+    {
+      "blob": "a81f62552a045ea7ab386a33062661c251e45509",
+      "path": "backend/concierge-manager-property-receipt.js"
+    },
+    {
+      "blob": "c4ba8d2d91c6bc63902b1f63079281ec0464ac4f",
+      "path": "web/qa/integral-held-v1/run-isolated.py"
+    }
+  ],
+  "verifiedSourceCount": 50,
+  "webBase": "21f1d9cda4fb4994b74bcb547ec832f1faf43368"
+}

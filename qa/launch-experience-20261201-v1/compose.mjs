@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {patchP010} from './p0-10-ui.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const workspace=path.resolve(here,'../../..');
@@ -23,7 +24,7 @@ function replace(source,before,after){
  return source.replace(before,after);
 }
 
-export function build({baseline=false}={}){
+export function build({baseline=false,p010=true}={}){
  const result=previous();if(baseline)return result;
  let source=result.generated['manager/manager-auth.js'];
  // Reuse the exact backend receipt parser, in a private browser lexical scope.
@@ -49,6 +50,7 @@ ${parser}
     return properties;`;
  source=replace(source,before,after);
  result.generated['manager/manager-auth.js']=source;
+ if(p010)patchP010(result.generated);
  return result;
 }
 
