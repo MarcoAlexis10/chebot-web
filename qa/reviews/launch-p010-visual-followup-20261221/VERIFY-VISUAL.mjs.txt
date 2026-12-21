@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict';
+import {build as prior} from './web/qa/launch-experience-20261201-v1/compose-prior.mjs';
+import {build,materialize} from './web/qa/launch-experience-20261201-v1/compose.mjs';
+import {patchP010Visual} from './web/qa/launch-experience-20261201-v1/p0-10-visual.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+const root=path.dirname(fileURLToPath(import.meta.url));
+const old=prior(), actual=build();
+const a=old.generated,b=actual.generated;
+let checks=[];
+function check(name,fn){fn();checks.push(name);console.log('PASS',name)}
+const routes=['propiedad','planificar-estadia','prearrival'];
+const login='manager/index.html', css='manager/manager.css';
+const key=r=>'manager/'+r+'/index.html';
+const anchors=x=>[...x.matchAll(/<a href="[^"]+">[^<]+<\/a>/g)].map(m=>m[0]);
+const forms=x=>[...x.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/g)].map(m=>m[0]);
+const policies=x=>[...x.matchAll(/<meta http-equiv="Content-Security-Policy"[^>]*>/g)].map(m=>m[0]);
+const changed=Object.keys(a).filter(k=>a[k]!==b[k]).sort();
+check('exact_18_asset_graph_and_legal_hold',()=>{
+ assert.deepEqual(Object.keys(b).sort(),Object.keys(a).sort());assert.equal(Object.keys(b).length,18);
+ assert.equal(actual.legalPublication.approved,false);assert.deepEqual(actual.legalPublication,old.legalPublication);
+});
+check('only_five_presentation_assets_change',()=>assert.deepEqual(changed,[login,css,...routes.map(key)].sort()));
+check('exact_overlay_composition',()=>{const graph={...a};patchP010Visual(graph);assert.deepEqual(graph,b)});
+check('baseline_and_optout_unchanged',()=>{for(const opt of [{p010:false},{baseline:true}])assert.deepEqual(build(opt),prior(opt))});
+for(const r of routes)check('nine_ordered_nav_links_'+r,()=>{
+ const before=a[key(r)].match(/<nav aria-label="Recorrido QA">([\s\S]*?)<\/nav>/)[1];
+ const after=b[key(r)].match(/<nav class="p010-route-nav" aria-label="Recorrido QA">([\s\S]*?)<\/nav>/)[1];
+ assert.equal(anchors(before).length,9);assert.deepEqual(anchors(after),anchors(before));
+ assert.equal((after.match(/<li>/g)||[]).length,9);assert.match(after,/^<ul role="list">/);assert.doesNotMatch(after,/·/);
+});
+check('login_nav_unmodified',()=>{
+ const nav=x=>[...x.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/g)].map(m=>m[0]);
+ assert.deepEqual(nav(a[login]),nav(b[login]));
+});
+check('all_forms_and_policies_byte_identical',()=>{
+ let n=0;
+ for(const k of Object.keys(a).filter(k=>k.endsWith('.html'))){
+  assert.deepEqual(forms(b[k]),forms(a[k]),k);
+  for(const f of forms(b[k])){n++;assert.match(f,/^<form inert data-qa-held="true"/,k)}
+  assert.deepEqual(policies(b[k]),policies(a[k]),k);
+  assert.equal(policies(b[k]).length,1,k);
+  assert.match(policies(b[k])[0],/connect-src 'none'/,k);
+  assert.match(policies(b[k])[0],/form-action 'none'/,k);
+ }
+ assert.ok(n>0);
+});
+check('held_notices_outside_inert_and_recovery_still_hidden',()=>{
+ for(const k of [login,key('propiedad'),key('planificar-estadia')]){
+  assert.match(b[k],/<p class="p010-held-note"><strong>Formulario bloqueado en esta revisión\.<\/strong>[^<]*<\/p><form inert data-qa-held="true"/);
+  assert.ok(forms(b[k]).every(f=>!f.includes('p010-held-note')));
+ }
+ assert.match(b[login],/<form inert data-qa-held="true" id="manager-recovery-form"[^>]* hidden>/);
+});
+check('login_skip_and_existing_panel_skip',()=>{
+ assert.match(b[login],/<body class="manager-auth-pending"><a class="p010-login-skip" href="#manager-login-title">Ir al inicio de sesión<\/a><a class="qa-skip-link" href="#p010-panel-heading">Ir al contenido<\/a>/);
+ assert.match(b[login],/<h1 id="manager-login-title" tabindex="-1">/);
+ for(const k of Object.keys(a).filter(k=>k.endsWith('.html'))){
+  const skip=x=>[...x.matchAll(/<a class="qa-skip-link"[^>]*>[^<]*<\/a>/g)].map(m=>m[0]);
+  assert.deepEqual(skip(b[k]),skip(a[k]));
+ }
+ assert.match(b[css],/\.p010-login-skip\{display:none\}/);
+ assert.match(b[css],/body\.manager-auth-pending \.p010-login-skip:focus\{clip-path:none;outline:/);
+ assert.match(b[css],/#manager-login-title:focus\{outline:/);
+});
+check('css_static_constraints',()=>{
+ assert.ok(b[css].startsWith(a[css]));
+ assert.match(b[css],/\.p010-route-nav a\{min-height:44px/);
+ assert.match(b[css],/\.p010-route-nav a:focus-visible\{outline:/);
+ assert.match(b[css],/@media\(max-width:420px\)\{\s*\.p010-route-nav>ul\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+ assert.match(b[css],/form\[inert\]\[data-qa-held="true"\]/);
+});
+for(const [name,k,from,to,expected] of [
+ ['nav',key('propiedad'),'<nav aria-label="Recorrido QA">','<nav aria-label="Unknown">',/P010_VISUAL_NAV_SOURCE_DRIFT/],
+ ['form',login,'id="manager-login-form"','id="changed"',/P010_VISUAL_HELD_FORM_CHANGED/],
+ ['login_target',login,'<h1 id="manager-login-title" tabindex="-1">','<h1 id="changed">',/P010_VISUAL_LOGIN_TARGET_CHANGED/]
+])check('reject_drift_'+name,()=>{const graph={...a,[k]:a[k].replace(from,to)};assert.notEqual(graph[k],a[k]);assert.throws(()=>patchP010Visual(graph),expected)});
+check('materialized_18_readback_and_confinement',()=>{
+ const dir=path.join(root,'visual-review');const manifest=materialize(dir);
+ assert.equal(manifest.files.length,18);assert.equal(manifest.formsInert,true);assert.equal(manifest.servicesStarted,0);assert.equal(manifest.actualAuthVerified,false);assert.equal(manifest.browserExecuted,false);assert.equal(manifest.sqlExecuted,false);assert.equal(manifest.betaDecision,'NO-GO');
+ for(const row of manifest.files){
+  const buf=fs.readFileSync(path.join(dir,row.path));assert.equal(createHash('sha256').update(buf).digest('hex'),row.sha256);
+  if(row.path.endsWith('.html')){
+   const html=buf.toString('utf8');
+   assert.equal(policies(html).length,1);assert.match(policies(html)[0],/connect-src 'none'/);assert.match(policies(html)[0],/form-action 'none'/);
+   assert.doesNotMatch(html,/(?:href|src)="\/manager\//);assert.doesNotMatch(html,/(?:href|src)="(?:https?:)?\/\//);
+   for(const f of forms(html))assert.match(f,/^<form inert data-qa-held="true"/);
+   for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+    const pathname=m[1].split('#')[0];if(!pathname||pathname.startsWith('data:'))continue;
+    const target=path.resolve(dir,path.dirname(row.path),pathname);
+    assert.ok(target.startsWith(dir+path.sep));assert.ok(fs.statSync(target).isFile(),target);
+   }
+  }
+ }
+});
+console.log(JSON.stringify({classification:'P010_VISUAL_OVERLAY_STATIC_PASS_BROWSER_PENDING',checks:checks.length,changedAssets:changed,assets:18,formsIdentical:true,cspIdentical:true,authVerified:false,servicesStarted:0,browserExecuted:false,sqlExecuted:false,betaDecision:'NO-GO'}));
