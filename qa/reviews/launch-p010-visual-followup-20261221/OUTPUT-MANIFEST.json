@@ -1,0 +1,83 @@
+{
+  "classification": "SAME_18_ASSET_REVIEW_WITH_PROPERTY_RECEIPT_GUARD",
+  "files": [
+    {
+      "path": "manager/manager.css",
+      "sha256": "ca99ab23b21ea783d9ae768a559f738e8a716f1e86d2964c63785a98bad07100"
+    },
+    {
+      "path": "manager/index.html",
+      "sha256": "1436520c2f4f4b5bbde9c0c454d0061ac999706b60c2752d48ff9a6917b19ff6"
+    },
+    {
+      "path": "manager/manager-auth.css",
+      "sha256": "7543deb69c23816d65afc7c429fa0c70c32429a444530d7cd1fb9af211f22a44"
+    },
+    {
+      "path": "manager/manager-auth.js",
+      "sha256": "a94373fe49d37b10d0b72e2aecfd0cd5e6f43c385103958739d8709374bc6906"
+    },
+    {
+      "path": "manager/manager-knowledge.js",
+      "sha256": "ec9f4ac723636514a9348fb3e0dee24bd37e007d5dca867681bb6f4c11ad6f0a"
+    },
+    {
+      "path": "manager/manager-requests.js",
+      "sha256": "9a577d193df4bf4cd50a8c7ddba5127facde4100cb2689f591be1af42cc0021f"
+    },
+    {
+      "path": "manager/manager-incidents.js",
+      "sha256": "b9f4db53334535ba68c1eafa66f48897d558d9a852a78a2845169c91dd6e060a"
+    },
+    {
+      "path": "manager/manager-invite.css",
+      "sha256": "083edf3fe12572f2ec802e3a99d0333b524473bd20d21a569bd3138cae8fd84a"
+    },
+    {
+      "path": "manager/manager-invite.js",
+      "sha256": "376cad201c054f895e7da9aa24169c70bde4638b718e2dd099c3a4b7de993616"
+    },
+    {
+      "path": "manager/reset-password/index.html",
+      "sha256": "e4c3355c629a9c59218ca9aec6af6b2f20fdf6d49543fee2c4a8263b4e294321"
+    },
+    {
+      "path": "manager/activar/index.html",
+      "sha256": "7a602cc8e2b72f7b3888f6be6b27b9ad894e1793a464831f51f636c2653d9b1a"
+    },
+    {
+      "path": "manager/altas/index.html",
+      "sha256": "1423ab435537c470e99c64be3ecefb67472dc568b58046161b89cbb412c24a7a"
+    },
+    {
+      "path": "manager/propiedad/index.html",
+      "sha256": "422f6e4572d469f0696b7f1b90513ccbb0e5ddcbe21e66b60b531d6ae596241e"
+    },
+    {
+      "path": "manager/planificar-estadia/index.html",
+      "sha256": "fd37ebd4101e6f54264193fc11263c542b54e5b9ce11c111a35966d8babe2880"
+    },
+    {
+      "path": "manager/prearrival/index.html",
+      "sha256": "19d361552755e681c535e9254a079994b6a82a2b692b4b7e598f1ab50cd39028"
+    },
+    {
+      "path": "manager/qa-planning.js",
+      "sha256": "4f33a8cea3d5d1b8727b56c4c6ef82eac7e50e339aa9f5bf585fbf1e3b512d63"
+    },
+    {
+      "path": "manager/qa-planning.css",
+      "sha256": "52ca35592a9c0c3aef2655d4452ce2f128884f5b3903c9b92b8a846b8576387a"
+    },
+    {
+      "path": "manager/recorrido/index.html",
+      "sha256": "eb9f701a9bcb8e6c291f34934780c13ccd67ce373e84459d767c00d6aaa5ad3d"
+    }
+  ],
+  "formsInert": true,
+  "servicesStarted": 0,
+  "actualAuthVerified": false,
+  "browserExecuted": false,
+  "sqlExecuted": false,
+  "betaDecision": "NO-GO"
+}
