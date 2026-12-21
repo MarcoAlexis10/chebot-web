@@ -22,6 +22,18 @@ Owner opened the extracted inert QA candidate in Microsoft Edge on ASUS/Windows,
 | Login at 320×800 | Card fits visible width; fields, button, recovery control and QA warning visible | partial PASS |
 | Login at desktop 200% | Owner confirmed zoom; screenshot of Edge menu explicitly displays 200%; preceding and final screens show enlarged legible form and vertically reachable button/recovery/warning. Menu overlays part of final screenshot; no apparent overlap between page controls in visible regions | partial PASS, not a full WCAG verdict |
 
+## Addendum — observed public skip link and keyboard focus
+
+Additional owner screenshots on 2026-12-21 in Edge, file-local public recorrido route after restoring normal view:
+
+- Tab after the instructed reload/top-of-page sequence: “Ir al contenido” visible in upper left with a high-visibility outline.
+- Enter: URL includes `#p010-content`; main content displays a visible outline. PASS for activation and visible focus transfer.
+- Next Tab: visible focus outline on “Invitación y verificación de identidad”, the first link inside main.
+- Next Shift+Tab: visible focus outline on preceding “Recorrido QA retenido” header link (the programmatically focusable main uses tabindex=-1, so it is not in sequential tab order). PASS for the observed forward/backward sequence only.
+- No link to a private session was activated by this check. No screen-reader or full keyboard traversal asserted.
+
+This completes the targeted owner-side visual/keyboard session for the recorded scope. Other routes and integrated behavior remain pending.
+
 ## Findings to correct / verify
 
 1. At 320 px the retained navigation on planning and pre-arrival takes almost a full viewport and separator dots wrap onto standalone lines. At 390 px it still consumes considerable vertical space. Compact responsive navigation without losing route labels, focus or accessibility; avoid unrelated redesign.
@@ -30,8 +42,8 @@ Owner opened the extracted inert QA candidate in Microsoft Edge on ASUS/Windows,
 
 ## Remaining
 
-- Actual public skip link activation, Tab/Shift+Tab order beyond the observed link, full horizontal overflow checks, keyboard/focus for other routes, 200% on other pages, version capture, screen-reader/live announcements.
+- Skip links on other routes, Tab/Shift+Tab order beyond the observed sequence, full horizontal overflow checks, keyboard/focus for other routes, 200% on other pages, version capture, screen-reader/live announcements.
 - Actual connected browser scenarios: authenticated access and real server refusal, in-flight revocation, network errors, UNKNOWN reload/back/duplicate safety, durable property and consecutive stays, and authorization at checkout. These cannot be claimed from inert screenshots or existing simulated tests.
 - Native17 and runtime symbol proof separate and held. No live data, credentials, SQL, services, deployments, production changes, or new test execution in this documentary checkpoint.
 
-Next: finish a targeted keyboard/skip check in the existing file-local public route and address mobile navigation/held-control affordance with a separately reviewed narrowly scoped QA successor. No real session or launch authorization.
+Next: retain the recorded public keyboard/skip pass and address mobile navigation/held-control affordance with a separately reviewed narrowly scoped QA successor. No real session or launch authorization.
