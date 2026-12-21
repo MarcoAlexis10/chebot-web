@@ -1,0 +1,18 @@
+QA_KERNEL_ISOLATION {"parentNetns": "net:[4026532460]", "childNetns": "net:[4026532387]", "differentNamespace": true, "ipv4Routes": "", "ipv6Routes": "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo\n", "externalConnectErrno": 101, "loopbackOnly": false, "inheritedCredentials": false, "uidMap": "         0       1000          1\n"}
+PASS exact_18_asset_graph_and_legal_hold
+PASS only_five_presentation_assets_change
+PASS exact_overlay_composition
+PASS baseline_and_optout_unchanged
+PASS nine_ordered_nav_links_propiedad
+PASS nine_ordered_nav_links_planificar-estadia
+PASS nine_ordered_nav_links_prearrival
+PASS login_nav_unmodified
+PASS all_forms_and_policies_byte_identical
+PASS held_notices_outside_inert_and_recovery_still_hidden
+PASS login_skip_and_existing_panel_skip
+PASS css_static_constraints
+PASS reject_drift_nav
+PASS reject_drift_form
+PASS reject_drift_login_target
+PASS materialized_18_readback_and_confinement
+{"classification":"P010_VISUAL_OVERLAY_STATIC_PASS_BROWSER_PENDING","checks":16,"changedAssets":["manager/index.html","manager/manager.css","manager/planificar-estadia/index.html","manager/prearrival/index.html","manager/propiedad/index.html"],"assets":18,"formsIdentical":true,"cspIdentical":true,"authVerified":false,"servicesStarted":0,"browserExecuted":false,"sqlExecuted":false,"betaDecision":"NO-GO"}
