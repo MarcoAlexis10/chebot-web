@@ -4,6 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {patchP010} from './p0-10-ui.mjs';
+import {patchP010Visual} from './p0-10-visual.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const workspace=path.resolve(here,'../../..');
@@ -50,7 +51,7 @@ ${parser}
     return properties;`;
  source=replace(source,before,after);
  result.generated['manager/manager-auth.js']=source;
- if(p010)patchP010(result.generated);
+ if(p010){patchP010(result.generated);patchP010Visual(result.generated);}
  return result;
 }
 
